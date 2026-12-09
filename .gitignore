@@ -1,0 +1,53 @@
+# Secrets / environment (never commit these)
+.env
+.env.*
+!.env.example
+*.pem
+*.key
+*.p12
+service-account*.json
+secrets.*
+
+# Dependencies / build output (this project needs none)
+node_modules/
+dist/
+.cache/
+
+# Editor / OS noise
+.vscode/*
+!.vscode/extensions.json
+.idea/
+.DS_Store
+Thumbs.db
+desktop.ini
+
+# Backups, logs, debug leftovers
+*.log
+*.bak
+*.orig
+*.rej
+*.swp
+*.tmp
+debug*.html
+test*.html
+supabase/.temp/
+supabase/.branches/
+# Local AI skill / agent folders
+.agents/
+.augment/
+.claude/
+.codebuddy/
+.codewhale/
+.continue/
+.cursor/
+.factory/
+.gemini/
+.github/
+.kilocode/
+.kiro/
+.opencode/
+.qoder/
+.roo/
+.trae/
+.warp/
+.windsurf/

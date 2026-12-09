@@ -1,0 +1,232 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<!-- CSP via <meta>: GitHub Pages cannot send HTTP headers. frame-ancestors is NOT supported in meta (see README). -->
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self' https://esm.sh; style-src 'self'; img-src 'self' data:; font-src 'self'; connect-src 'self' https://iukvybfmrszrvmvpvmws.supabase.co; base-uri 'self'; form-action 'self'; object-src 'none'">
+<meta name="referrer" content="strict-origin-when-cross-origin">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="color-scheme" content="light dark">
+<title>WebXForYou — Client Portal &amp; 3D Showcase</title>
+<meta name="description" content="WebXForYou client portal with 3D showcase, Supabase auth, and user vault.">
+<link rel="icon" href="data:,">
+<script src="js/theme-boot.js"></script>
+<link rel="stylesheet" href="css/theme.css">
+<link rel="stylesheet" href="css/layout.css">
+<link rel="stylesheet" href="css/cards.css">
+<link rel="stylesheet" href="css/vault.css">
+<link rel="stylesheet" href="css/inspector.css">
+<link rel="stylesheet" href="css/animations.css">
+</head>
+<body>
+  <a href="#content" class="skip-link">Skip to content</a>
+
+  <header class="site-header" id="header">
+    <div class="header-inner">
+      <a href="#hero" class="brand" aria-label="WebXForYou home">WebX<span>ForYou</span></a>
+      <nav class="nav-menu" id="nav-menu" aria-label="Main">
+        <ul>
+          <li><a href="#hero">Home</a></li>
+          <li><a href="#features">Features</a></li>
+          <li><a href="#showcase">3D Showcase</a></li>
+          <li data-auth="in" hidden><a href="#vault">My Vault</a></li>
+          <li data-auth="in" hidden><a href="#session">Session</a></li>
+          <li data-auth="out" hidden><a href="#auth" id="nav-signin">Sign in</a></li>
+          <li data-auth="in" hidden><button type="button" class="nav-link-btn" id="nav-signout">Sign out</button></li>
+        </ul>
+      </nav>
+      <div class="header-actions">
+        <button class="theme-toggle" id="theme-toggle" aria-label="Toggle dark/light theme" aria-pressed="false" type="button">
+          <span class="theme-icon" aria-hidden="true">🌙</span>
+        </button>
+        <button class="nav-toggle" id="nav-toggle" aria-label="Toggle navigation menu" aria-expanded="false" aria-controls="nav-menu" type="button">
+          <span class="hamburger" aria-hidden="true"><span></span></span>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <main id="content" tabindex="-1">
+    <section class="hero" id="hero">
+      <div class="hero-three" id="hero-three" aria-hidden="true">
+        <canvas class="hero-canvas" id="hero-canvas"></canvas>
+        <div class="hero-overlay"></div>
+      </div>
+      <div class="hero-content">
+        <h1 class="hero-title">Build in <span class="highlight">3D</span>. <br>Scale with confidence.</h1>
+        <p class="hero-sub">The client portal for immersive web experiences — powered by Supabase, GSAP, Lenis &amp; Three.js.</p>
+        <div class="hero-actions">
+          <a href="#auth" class="btn btn-primary" data-auth="out" hidden>Get Started</a>
+          <a href="#vault" class="btn btn-primary" data-auth="in" hidden>Open my vault</a>
+          <a href="#showcase" class="btn btn-outline">Explore Showcase</a>
+        </div>
+      </div>
+    </section>
+
+    <section class="section features" id="features">
+      <div class="container">
+        <h2 class="section-title reveal">Features</h2>
+        <div class="feature-grid">
+          <article class="feature-card reveal">
+            <h3>🔐 Secure Auth</h3>
+            <p>Email/password and magic-link login via Supabase Auth with JWT session handling.</p>
+          </article>
+          <article class="feature-card reveal">
+            <h3>🎨 Theme Toggle</h3>
+            <p>Dark and light themes with system preference detection and persistent storage.</p>
+          </article>
+          <article class="feature-card reveal">
+            <h3>🌀 Smooth Scroll</h3>
+            <p>Lenis-powered buttery-smooth scrolling with GSAP reveal animations.</p>
+          </article>
+          <article class="feature-card reveal">
+            <h3>🃏 3D Cards</h3>
+            <p>Interactive CSS 3D cards that flip open into detail popups.</p>
+          </article>
+          <article class="feature-card reveal">
+            <h3>📦 Saved Vault</h3>
+            <p>Save your favorite 3D items to a personal Supabase vault (row-level security).</p>
+          </article>
+          <article class="feature-card reveal">
+            <h3>🔑 Session Inspector</h3>
+            <p>Live JWT/session status, refresh button, and sign-out — all client-side.</p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section class="section showcase" id="showcase">
+      <div class="container">
+        <h2 class="section-title reveal">3D Showcase</h2>
+        <p class="section-sub reveal">Interactive cards — click to open a detail popup with a lightweight 3D preview.</p>
+        <div class="card-grid" id="card-grid"></div>
+      </div>
+    </section>
+
+    <section class="section auth-section" id="auth" data-auth="out" hidden>
+      <div class="container auth-container">
+        <div class="auth-card">
+          <h2>Sign in to WebXForYou</h2>
+          <div class="auth-tabs" role="tablist" aria-label="Authentication method">
+            <button type="button" class="auth-tab active" role="tab" id="tab-login" aria-selected="true" aria-controls="form-login">Sign in</button>
+            <button type="button" class="auth-tab" role="tab" id="tab-signup" aria-selected="false" aria-controls="form-signup" tabindex="-1">Sign up</button>
+            <button type="button" class="auth-tab" role="tab" id="tab-magic" aria-selected="false" aria-controls="form-magic" tabindex="-1">Magic link</button>
+          </div>
+
+          <form class="auth-form" id="form-login" role="tabpanel" aria-labelledby="tab-login">
+            <div class="field">
+              <label for="login-email">Email</label>
+              <input id="login-email" type="email" name="email" required maxlength="254" autocomplete="email" inputmode="email">
+            </div>
+            <div class="field">
+              <label for="login-password">Password</label>
+              <input id="login-password" type="password" name="password" required maxlength="128" autocomplete="current-password">
+            </div>
+            <button type="submit" class="btn btn-primary btn-full">Sign in</button>
+          </form>
+
+          <form class="auth-form" id="form-signup" role="tabpanel" aria-labelledby="tab-signup" hidden>
+            <div class="field">
+              <label for="signup-name">Full name</label>
+              <input id="signup-name" type="text" name="full_name" required maxlength="80" autocomplete="name">
+            </div>
+            <div class="field">
+              <label for="signup-email">Email</label>
+              <input id="signup-email" type="email" name="email" required maxlength="254" autocomplete="email" inputmode="email">
+            </div>
+            <div class="field">
+              <label for="signup-password">Password</label>
+              <input id="signup-password" type="password" name="password" required minlength="10" maxlength="72" autocomplete="new-password" aria-describedby="signup-password-hint">
+              <small class="field-hint" id="signup-password-hint">10–72 characters. Use a passphrase you don't use elsewhere.</small>
+            </div>
+            <button type="submit" class="btn btn-primary btn-full">Create account</button>
+          </form>
+
+          <form class="auth-form" id="form-magic" role="tabpanel" aria-labelledby="tab-magic" hidden>
+            <div class="field">
+              <label for="magic-email">Email</label>
+              <input id="magic-email" type="email" name="email" required maxlength="254" autocomplete="email" inputmode="email">
+              <small class="field-hint">We'll email you a one-time sign-in link. Open it in this same browser.</small>
+            </div>
+            <button type="submit" class="btn btn-primary btn-full">Send magic link</button>
+          </form>
+
+          <div id="auth-msg" class="auth-msg" role="status" aria-live="polite" hidden></div>
+        </div>
+      </div>
+    </section>
+
+    <section class="section vault-section" id="vault" data-auth="in" hidden>
+      <div class="container">
+        <div class="vault-header reveal">
+          <h2 class="section-title">My Vault</h2>
+          <button type="button" class="btn btn-primary btn-sm" id="add-vault-item" aria-expanded="false" aria-controls="vault-form">+ Add item</button>
+        </div>
+
+        <form class="vault-form" id="vault-form" hidden>
+          <div class="field">
+            <label for="vault-title">Title</label>
+            <input id="vault-title" type="text" name="title" required maxlength="80" autocomplete="off">
+          </div>
+          <div class="field">
+            <label for="vault-desc">Description (optional)</label>
+            <textarea id="vault-desc" name="description" maxlength="280" rows="3"></textarea>
+          </div>
+          <div class="field">
+            <label for="vault-type">Type</label>
+            <select id="vault-type" name="type">
+              <option value="">Other</option>
+            </select>
+          </div>
+          <div class="vault-form-actions">
+            <button type="submit" class="btn btn-primary btn-sm">Save item</button>
+            <button type="button" class="btn btn-outline btn-sm" id="vault-cancel">Cancel</button>
+          </div>
+        </form>
+
+        <div id="vault-msg" class="auth-msg" role="status" aria-live="polite" hidden></div>
+        <div id="vault-loading" class="vault-loading" hidden>Loading your vault…</div>
+        <div id="vault-empty" class="vault-empty" hidden>
+          <p>Your vault is empty. Add some 3D items from the showcase!</p>
+        </div>
+        <div class="vault-grid" id="vault-grid"></div>
+      </div>
+    </section>
+
+    <section class="section inspector-section" id="session" data-auth="in" hidden>
+      <div class="container">
+        <h2 class="section-title reveal">Session &amp; JWT Inspector</h2>
+        <div class="inspector-card reveal" id="inspector-card">
+          <div class="inspector-header">
+            <h3>Live session</h3>
+            <span class="status-badge loading" id="status-badge">Checking…</span>
+          </div>
+          <div class="inspector-body" id="inspector-body">
+            <p class="muted">Loading session…</p>
+          </div>
+          <div class="inspector-actions">
+            <button type="button" class="btn btn-outline btn-sm" id="btn-refresh-session">Refresh session</button>
+            <button type="button" class="btn btn-danger btn-sm" id="btn-sign-out">Sign out</button>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container footer-inner">
+      <p>© <span id="year"></span> WebXForYou. Built for GitHub Pages &amp; Supabase.</p>
+      <p class="footer-note">Static HTML + CSS + JS. No build step required.</p>
+    </div>
+  </footer>
+
+  <dialog class="modal" id="card-modal" aria-labelledby="modal-title" data-lenis-prevent>
+    <div class="modal-panel">
+      <button type="button" class="modal-close" id="modal-close" aria-label="Close details">&times;</button>
+      <div class="modal-content" id="modal-content"></div>
+    </div>
+  </dialog>
+
+  <script type="module" src="js/main.js"></script>
+</body>
+</html>

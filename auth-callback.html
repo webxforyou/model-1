@@ -1,0 +1,24 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self' https://esm.sh; style-src 'self'; img-src data:; connect-src 'self' https://iukvybfmrszrvmvpvmws.supabase.co; base-uri 'self'; form-action 'none'; object-src 'none'">
+<meta name="referrer" content="no-referrer">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="color-scheme" content="light dark">
+<meta name="robots" content="noindex">
+<title>Authenticating… | WebXForYou</title>
+<link rel="icon" href="data:,">
+<script src="js/theme-boot.js"></script>
+<link rel="stylesheet" href="css/theme.css">
+<link rel="stylesheet" href="css/layout.css">
+</head>
+<body>
+<main class="container status-page">
+  <h1>Authenticating…</h1>
+  <p id="auth-status" class="status-text" role="status" aria-live="polite">Please wait while we complete your sign-in.</p>
+  <a id="back-link" href="./" class="btn btn-primary status-action" hidden>Back to WebXForYou</a>
+</main>
+<script type="module" src="js/auth-callback.js"></script>
+</body>
+</html>
